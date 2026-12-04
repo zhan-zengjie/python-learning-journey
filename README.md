@@ -14,7 +14,7 @@
 ## 命名
 
 - `dayNN.py`、`dayNN.sql`：第 NN 天的跟课代码，数字越大越靠后
-- `practiceNN.py`：第 NN 道练习题
+- `practiceNN.py`：练习题，编号往后排；一个文件里可能有一道，也可能有两道
 - `ownNN.py`：自己出的第 NN 道题
 
 ## 说明
