@@ -1,24 +1,13 @@
 # Python 学习记录
 
-记录我从零开始学 Python 的每日代码和练习。
+从 2026 年 10 月开始学 Python，这里是每天写的代码。
 
-## 目录
+`python-basics/` 是跟练的代码，从 day01 往后排，后面几天是 SQL 和 pymysql。
 
-- `python-basics/`：跟黑马程序员教程写的代码，按 `dayNN` 编号
-- `python-practice/`：练习题
-  - `practiceNN.py`：基础题
-  - `independent-practice/ownNN.py`：自己出的题
-  - `freecodecamp/`：freeCodeCamp 上的题目
-- `PROJECT_LOG.md`：作品记录
+`python-practice/` 是练习题。`practiceNN.py` 是基础题，`independent-practice/` 里是我自己给自己出的题，`freecodecamp/` 是那个网站上的题。
 
-## 命名
+`PROJECT_LOG.md` 记了做过的东西。
 
-- `dayNN.py`、`dayNN.sql`：第 NN 天的跟课代码，数字越大越靠后
-- `practiceNN.py`：练习题，编号往后排；一个文件里可能有一道，也可能有两道
-- `ownNN.py`：自己出的第 NN 道题
+有些路径和数据库配置是写死在自己电脑上的，换台机器跑不了，本来就是练习。
 
-## 说明
-
-练习代码，不是工具。有些路径写死在本机，换台电脑直接跑不一定能过。数据库那几天需要本地 MySQL。
-
-另一个仓库：[excel-cleaner](https://github.com/zhan-zengjie/excel-cleaner)，一个 CSV 清洗小工具。
+另外还有个 [excel-cleaner](https://github.com/zhan-zengjie/excel-cleaner)，做的一个 CSV 清洗工具。
