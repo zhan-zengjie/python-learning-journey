@@ -1,0 +1,4 @@
+RAG 全称检索增强生成（Retrieval-Augmented Generation）。
+RAG 把本地文档读取出来，检索相关片段，交给大模型参考后再回答问题。
+RAG 开发需要掌握 Python、向量数据库和 LangChain 框架。
+不用把所有知识都塞进大模型的参数里，需要时从本地文件里取资料。

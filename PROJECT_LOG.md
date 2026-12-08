@@ -36,7 +36,7 @@
 | 2026-11 | 大挑校赛材料 | 团队项目 | 写作、PPT | 撰写申报材料 + 部分 PPT | ✅ 团队 |
 | 2026-11 | 销售数据分析管线（day46-49） | 课程项目 |`open`/`json`/`csv`、字典汇总、pyecharts、类/继承/抽象类、`sys.argv` | 读 CSV 或 JSON → 按地区汇总 → 出柱状图；命令行传参 | ✅ `python day49.py 文件` |
 | 2026-10~11 | day01-45 / practice01-18 / own01-03 | 练习 | Python 基础语法 | 跟课 + 刷题 | — |
-| 2026-10 | `demo_rag.py` + `my_db` | 实验 | 向量数据库、检索 | 一个 RAG 检索 demo | ⚠️ 待整理 |
+| 2026-12 | 本地文档 RAG 检索（`demo_rag.py`） | 项目 | LangChain、Chroma、sentence-transformers（bge-small-zh-v1.5）、argparse | 多文档语义检索；假嵌入换成真嵌入；支持命令行传问题和 top-k；每次运行自动重建向量库 | ✅ `python demo_rag.py "问题" -k 2` |
 
 ---
 
@@ -45,7 +45,7 @@
 - [ ] **excel-cleaner 复述一遍**：能不能不看代码讲清每个模块干什么？
 - [ ] **day49 加错误处理**：某行列数不对时现在会崩
 - [ ] **Day 60 学生信息管理系统** ← 第一个"完整 + 独立 + 能演示"的项目
-- [ ] **RAG demo 整理成一个能跑的项目**（加 README、加命令行）
+- [x] **RAG demo 整理成一个能跑的项目**（2026-12-08 完成：README + 命令行 + 真嵌入）
 
 ---
 

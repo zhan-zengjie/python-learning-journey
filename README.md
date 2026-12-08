@@ -8,6 +8,8 @@
 
 `PROJECT_LOG.md` 记了做过的东西。
 
+`demo_rag.py` 是一个本地文档 RAG 检索 demo，用法和原理见 [RAG_DEMO.md](RAG_DEMO.md)。
+
 有些路径和数据库配置是写死在自己电脑上的，换台机器跑不了，本来就是练习。
 
 另外还有个 [excel-cleaner](https://github.com/zhan-zengjie/excel-cleaner)，做的一个 CSV 清洗工具。
