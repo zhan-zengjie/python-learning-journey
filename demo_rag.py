@@ -15,13 +15,17 @@ load_dotenv()
 
 def build_db(docs_dir="docs", persist_dir="my_db"):
     texts = []
+    names = []
     for name in os.listdir(docs_dir):
         full = os.path.join(docs_dir, name)
         with open(full, "r", encoding="utf-8") as f:
             texts.append(f.read())
+            names.append(name)
 
     splitter = RecursiveCharacterTextSplitter(chunk_size=100, chunk_overlap=20)
-    chunks = splitter.create_documents(texts)
+    chunks = splitter.create_documents(
+        texts, metadatas=[{"source": name} for name in names]
+    )
 
     embedding = HuggingFaceEmbeddings(
         model_name="BAAI/bge-small-zh-v1.5",
@@ -42,12 +46,13 @@ def ask(db, question, k=2):
 
 
 def answer(question, chunks):
-    context = "\n\n".join(c.page_content for c in chunks)
+    context = "\n\n".join(f"[{c.metadata['source']}] {c.page_content}" for c in chunks)
 
     prompt = f"""你是一个只根据给定资料回答问题的助手。
 规则：
 1. 只能使用【资料】里的内容回答。
 2. 资料里没有的信息，回答"资料中没有提到"，不要猜测。
+3. 只有实际使用了资料回答时，才在末尾另起一行写"来源：文件名"；如果回答"资料中没有提到"，不要写来源。
 
 【资料】
 {context}
@@ -75,13 +80,15 @@ def main():
     db = build_db()
     chunks = ask(db, args.question, args.k)
     reply = answer(args.question, chunks)
-
+    sources = sorted({piece.metadata["source"] for piece in chunks})
     print("====检索到的片段====")
     for piece in chunks:
-        print(piece.page_content)
+        print(f"[{piece.metadata['source']}] {piece.page_content}")
 
     print("====回答====")
     print(reply)
+    print("====检索来源====")
+    print(", ".join(sources))
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@
 | 2026-11 | 大挑校赛材料 | 团队项目 | 写作、PPT | 撰写申报材料 + 部分 PPT | ✅ 团队 |
 | 2026-11 | 销售数据分析管线（day46-49） | 课程项目 |`open`/`json`/`csv`、字典汇总、pyecharts、类/继承/抽象类、`sys.argv` | 读 CSV 或 JSON → 按地区汇总 → 出柱状图；命令行传参 | ✅ `python day49.py 文件` |
 | 2026-10~11 | day01-45 / practice01-18 / own01-03 | 练习 | Python 基础语法 | 跟课 + 刷题 | — |
-| 2026-12 | 本地文档 RAG 问答（`demo_rag.py`） | 项目 | LangChain、Chroma、sentence-transformers（bge-small-zh-v1.5）、DeepSeek API（langchain-openai）、python-dotenv、argparse | 多文档语义检索；假嵌入换成真嵌入；检索结果拼 prompt 交给 DeepSeek 生成答案（约束只根据资料回答）；支持命令行传问题和 top-k；每次运行自动重建向量库 | ✅ `python demo_rag.py "问题" -k 2` |
+| 2026-12 | 本地文档 RAG 问答（`demo_rag.py`） | 项目 | LangChain、Chroma、sentence-transformers（bge-small-zh-v1.5）、DeepSeek API（langchain-openai）、python-dotenv、argparse | 多文档语义检索；假嵌入换成真嵌入；检索结果拼 prompt 交给 DeepSeek 生成答案（约束只根据资料回答）；每块带来源 metadata，答案可溯源；支持命令行传问题和 top-k；每次运行自动重建向量库 | ✅ `python demo_rag.py "问题" -k 2` |
 
 ---
 
