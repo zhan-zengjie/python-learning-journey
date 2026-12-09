@@ -45,6 +45,8 @@ $env:HF_ENDPOINT = "https://hf-mirror.com"
 
 ## 用法
 
+以下命令在仓库根目录（`demo_rag.py` 所在目录）执行：
+
 ```bash
 python demo_rag.py "食堂有什么吃的？"
 python demo_rag.py "RAG 是什么？" -k 1
