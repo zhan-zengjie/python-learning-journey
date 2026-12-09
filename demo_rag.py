@@ -4,9 +4,13 @@ import shutil
 
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 
+from dotenv import load_dotenv
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
+from langchain_openai import ChatOpenAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+load_dotenv()
 
 
 def build_db(docs_dir="docs", persist_dir="my_db"):
@@ -37,6 +41,31 @@ def ask(db, question, k=2):
     return retriever.invoke(question)
 
 
+def answer(question, chunks):
+    context = "\n\n".join(c.page_content for c in chunks)
+
+    prompt = f"""你是一个只根据给定资料回答问题的助手。
+规则：
+1. 只能使用【资料】里的内容回答。
+2. 资料里没有的信息，回答"资料中没有提到"，不要猜测。
+
+【资料】
+{context}
+
+【问题】
+{question}
+"""
+
+    llm = ChatOpenAI(
+        model="deepseek-chat",
+        base_url="https://api.deepseek.com",
+        api_key=os.getenv("DEEPSEEK_API_KEY"),
+        temperature=0.2,
+    )
+    resp = llm.invoke(prompt)
+    return resp.content
+
+
 def main():
     parser = argparse.ArgumentParser(description="本地文档 RAG 检索")
     parser.add_argument("question", help="要问的问题")
@@ -44,11 +73,15 @@ def main():
     args = parser.parse_args()
 
     db = build_db()
-    results = ask(db, args.question, args.k)
+    chunks = ask(db, args.question, args.k)
+    reply = answer(args.question, chunks)
 
-    print("====匹配检索出来的内容====")
-    for piece in results:
+    print("====检索到的片段====")
+    for piece in chunks:
         print(piece.page_content)
+
+    print("====回答====")
+    print(reply)
 
 
 if __name__ == "__main__":

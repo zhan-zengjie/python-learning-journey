@@ -8,7 +8,7 @@
 
 `PROJECT_LOG.md` 记了做过的东西。
 
-`demo_rag.py` 是一个本地文档 RAG 检索 demo，用法和原理见 [RAG_DEMO.md](RAG_DEMO.md)。
+`demo_rag.py` 是一个本地文档 RAG 问答 demo（检索 + DeepSeek 生成答案），用法和原理见 [RAG_DEMO.md](RAG_DEMO.md)。
 
 除 `demo_rag.py` 外，其余都是个人练习代码，部分路径和数据库配置写死在本机，换台机器需要自己改。
 
