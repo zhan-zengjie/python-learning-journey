@@ -10,6 +10,6 @@
 
 `demo_rag.py` 是一个本地文档 RAG 检索 demo，用法和原理见 [RAG_DEMO.md](RAG_DEMO.md)。
 
-有些路径和数据库配置是写死在自己电脑上的，换台机器跑不了，本来就是练习。
+除 `demo_rag.py` 外，其余都是个人练习代码，部分路径和数据库配置写死在本机，换台机器需要自己改。
 
 另外还有个 [excel-cleaner](https://github.com/zhan-zengjie/excel-cleaner)，做的一个 CSV 清洗工具。
