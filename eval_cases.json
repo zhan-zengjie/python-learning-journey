@@ -1,0 +1,12 @@
+[
+  {"question": "食堂有什么吃的？", "expect_any": ["猪脚饭"]},
+  {"question": "RAG 是什么？", "expect_any": ["检索增强"]},
+  {"question": "图书馆几点闭馆？", "expect_any": ["十点", "22:00"]},
+  {"question": "学校有哪些校区？", "expect_any": ["河源", "广州"]},
+  {"question": "军训一般安排在什么时候？", "expect_any": ["十二月", "12月"]},
+  {"question": "体育馆什么时候对学生免费开放？", "expect_any": ["周三"]},
+  {"question": "明后天的天气怎么样？", "expect_any": ["冷空气", "降温"]},
+  {"question": "埃菲尔铁塔在哪个国家？", "expect_any": ["没有提到"]},
+  {"question": "今天星期几？", "expect_any": ["没有提到"]},
+  {"question": "中国第一位皇帝是谁？", "expect_any": ["没有提到"]}
+]
