@@ -45,10 +45,18 @@ def ask(db, question, k=2):
     return retriever.invoke(question)
 
 
-def answer(question, chunks):
-    context = "\n\n".join(f"[{c.metadata['source']}] {c.page_content}" for c in chunks)
+def make_llm():
+    return ChatOpenAI(
+        model="deepseek-chat",
+        base_url="https://api.deepseek.com",
+        api_key=os.getenv("DEEPSEEK_API_KEY"),
+        temperature=0.2,
+    )
 
-    prompt = f"""你是一个只根据给定资料回答问题的助手。
+
+def build_prompt(question, chunks):
+    context = "\n\n".join(f"[{c.metadata['source']}] {c.page_content}" for c in chunks)
+    return f"""你是一个只根据给定资料回答问题的助手。
 规则：
 1. 只能使用【资料】里的内容回答。
 2. 资料里没有的信息，回答"资料中没有提到"，不要猜测。
@@ -61,32 +69,44 @@ def answer(question, chunks):
 {question}
 """
 
-    llm = ChatOpenAI(
-        model="deepseek-chat",
-        base_url="https://api.deepseek.com",
-        api_key=os.getenv("DEEPSEEK_API_KEY"),
-        temperature=0.2,
-    )
-    resp = llm.invoke(prompt)
-    return resp.content
+
+def answer(question, chunks):
+    return make_llm().invoke(build_prompt(question, chunks)).content
+
+
+def answer_stream(question, chunks):
+    llm = make_llm()
+    prompt = build_prompt(question, chunks)
+    parts = []
+    for chunk in llm.stream(prompt):
+        print(chunk.content, end="", flush=True)
+        parts.append(chunk.content)
+    print()
+    return "".join(parts)
 
 
 def main():
     parser = argparse.ArgumentParser(description="本地文档 RAG 检索")
     parser.add_argument("question", help="要问的问题")
     parser.add_argument("-k", type=int, default=2, help="返回几块，默认 2")
+    parser.add_argument("--stream", action="store_true", help="流式输出，边生成边打印")
     args = parser.parse_args()
 
     db = build_db()
     chunks = ask(db, args.question, args.k)
-    reply = answer(args.question, chunks)
     sources = sorted({piece.metadata["source"] for piece in chunks})
+
     print("====检索到的片段====")
     for piece in chunks:
         print(f"[{piece.metadata['source']}] {piece.page_content}")
 
     print("====回答====")
-    print(reply)
+    if args.stream:
+        answer_stream(args.question, chunks)
+    else:
+        reply = answer(args.question, chunks)
+        print(reply)
+
     print("====检索来源====")
     print(", ".join(sources))
 

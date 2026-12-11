@@ -6,6 +6,7 @@
 
 - 输入：一个问题
 - 输出：最相关的 k 段原文（带文件名）、基于这些原文生成的答案（带来源），以及检索到的文件列表
+- 支持流式输出：加 `--stream` 时答案逐块打印，不用等整段生成完
 - 例子：
 
   ```
@@ -58,10 +59,12 @@ DEEPSEEK_API_KEY=你的key
 ```bash
 python demo_rag.py "食堂有什么吃的？"
 python demo_rag.py "RAG 是什么？" -k 1
+python demo_rag.py "RAG 是什么？" --stream
 ```
 
 - 第一个参数：要问的问题（必填）
 - `-k`：返回几块，默认 2
+- `--stream`：流式输出，答案边生成边打印
 
 ## 环境
 
