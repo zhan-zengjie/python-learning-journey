@@ -4,7 +4,6 @@ from data_define import Record
 
 
 class FileReader(ABC):
-
     def __init__(self, path):
         self.path = path
 
@@ -17,9 +16,12 @@ class TextFileReader(FileReader):
     def read_data(self):
         records = []
         with open(self.path, "r", encoding="utf-8") as f:
-            f.readline() 
-            for line in f:
+            f.readline()
+            for line_no, line in enumerate(f, start=2):
                 parts = line.strip().split(",")
+                if len(parts) != 5:
+                    print(f"第{line_no}行有{len(parts)}列（应为5列）")
+                    continue
                 records.append(Record(parts[0], parts[1], parts[2], parts[3], parts[4]))
         return records
 
