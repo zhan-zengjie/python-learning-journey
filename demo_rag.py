@@ -54,8 +54,8 @@ def make_llm():
     )
 
 
-def build_prompt(question, chunks):
-    context = "\n\n".join(f"[{c.metadata['source']}] {c.page_content}" for c in chunks)
+def build_prompt(question, hits):
+    context = "\n\n".join(f"[{c.metadata['source']}] {c.page_content}" for c in hits)
     return f"""你是一个只根据给定资料回答问题的助手。
 规则：
 1. 只能使用【资料】里的内容回答。
@@ -70,13 +70,13 @@ def build_prompt(question, chunks):
 """
 
 
-def answer(question, chunks):
-    return make_llm().invoke(build_prompt(question, chunks)).content
+def answer(question, hits):
+    return make_llm().invoke(build_prompt(question, hits)).content
 
 
-def answer_stream(question, chunks):
+def answer_stream(question, hits):
     llm = make_llm()
-    prompt = build_prompt(question, chunks)
+    prompt = build_prompt(question, hits)
     parts = []
     for chunk in llm.stream(prompt):
         print(chunk.content, end="", flush=True)
@@ -93,18 +93,18 @@ def main():
     args = parser.parse_args()
 
     db = build_db()
-    chunks = ask(db, args.question, args.k)
-    sources = sorted({piece.metadata["source"] for piece in chunks})
+    hits = ask(db, args.question, args.k)
+    sources = sorted({piece.metadata["source"] for piece in hits})
 
     print("====检索到的片段====")
-    for piece in chunks:
+    for piece in hits:
         print(f"[{piece.metadata['source']}] {piece.page_content}")
 
     print("====回答====")
     if args.stream:
-        answer_stream(args.question, chunks)
+        answer_stream(args.question, hits)
     else:
-        reply = answer(args.question, chunks)
+        reply = answer(args.question, hits)
         print(reply)
 
     print("====检索来源====")
