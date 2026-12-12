@@ -2,7 +2,7 @@
 
 从 2026 年 10 月开始学 Python，这里是每天写的代码。
 
-`python-basics/` 是跟练的代码，从 day01 往后排，后面几天是 SQL 和 pymysql。
+`python-basics/` 是跟练的代码，从 day01 往后排：基础语法 → 函数 / 文件 / JSON → 面向对象 → MySQL（SQL + pymysql）→ 闭包 / 装饰器 → 多线程 / Socket / 正则 / 递归 → asyncio / httpx。
 
 `python-practice/` 是练习题。`practiceNN.py` 是基础题，`independent-practice/` 里是我自己给自己出的题，`freecodecamp/` 是那个网站上的题。
 
