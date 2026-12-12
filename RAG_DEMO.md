@@ -84,7 +84,9 @@ python eval_rag.py
 
 - Python 3.11（Windows 11）
 - 需要 DeepSeek API key（写在 `.env`）
-- 首次运行会下载约 100MB 的嵌入模型
+- 首次运行会下载约 100MB 的嵌入模型（国内需先设 `HF_ENDPOINT`，见「安装」）
+- 依赖里包含 PyTorch，首次 `pip install` 下载量较大（约 2 GB）
+- 命令要在仓库根目录执行
 
 ## 已知限制
 
