@@ -1,6 +1,3 @@
-# 复习：闭包 / 装饰器（2026-12-12）
-
-
 def make_counter(start=0):
     count = start
 
@@ -33,15 +30,15 @@ def repeat(times):
 
 if __name__ == "__main__":
     counter = make_counter(10)
-    print(counter())  # 11
-    print(counter())  # 12
+    print(counter())
+    print(counter())
 
     double = make_multiplier(2)
-    print(double(5))  # 10
+    print(double(5))
 
     @repeat(3)
     def say_hi():
         print("hi")
         return "done"
 
-    print(say_hi())  # hi 打 3 次，最后打印 done
+    print(say_hi())
