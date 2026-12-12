@@ -62,11 +62,13 @@ DEEPSEEK_API_KEY=你的key
 python demo_rag.py "食堂有什么吃的？"
 python demo_rag.py "RAG 是什么？" -k 1
 python demo_rag.py "RAG 是什么？" --stream
+python demo_rag.py "体育馆有什么活动？" --docs "其他文档目录"
 ```
 
 - 第一个参数：要问的问题（必填）
 - `-k`：返回几块，默认 2
 - `--stream`：流式输出，答案边生成边打印
+- `--docs`：文档目录，默认 `docs`（换知识库时指过去即可，会重建向量库）
 
 ## 评测
 

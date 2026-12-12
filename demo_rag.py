@@ -89,10 +89,11 @@ def main():
     parser = argparse.ArgumentParser(description="本地文档 RAG 检索")
     parser.add_argument("question", help="要问的问题")
     parser.add_argument("-k", type=int, default=2, help="返回几块，默认 2")
+    parser.add_argument("--docs", default="docs", help="文档目录，默认 docs")
     parser.add_argument("--stream", action="store_true", help="流式输出，边生成边打印")
     args = parser.parse_args()
 
-    db = build_db()
+    db = build_db(docs_dir=args.docs)
     hits = ask(db, args.question, args.k)
     sources = sorted({piece.metadata["source"] for piece in hits})
 
