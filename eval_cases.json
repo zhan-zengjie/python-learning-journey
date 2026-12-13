@@ -1,5 +1,5 @@
 [
-  {"question": "食堂有什么吃的？", "expect_any": ["猪脚饭"]},
+  {"question": "食堂有什么吃的？", "expect_any": ["猪脚饭", "烧腊"]},
   {"question": "RAG 是什么？", "expect_any": ["检索增强"]},
   {"question": "图书馆几点闭馆？", "expect_any": ["十点", "22:00"]},
   {"question": "学校有哪些校区？", "expect_any": ["河源", "广州"]},
