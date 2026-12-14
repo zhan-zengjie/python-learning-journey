@@ -15,8 +15,8 @@ def evaluate(cases):
     correct = 0
     for case in cases:
         question = case["question"]
-        chunks = ask(db, question, k=2)
-        reply = answer(question, chunks)
+        hits = ask(db, question, k=2)
+        reply = answer(question, hits)
 
         ok = any(word in reply for word in case["expect_any"])
 
