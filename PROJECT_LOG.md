@@ -36,7 +36,7 @@
 | 2026-11 | 大挑校赛材料 | 团队项目 | 写作、PPT | 撰写申报材料 + 部分 PPT | ✅ 团队 |
 | 2026-11 | 销售数据分析管线（day46-49） | 课程项目 |`open`/`json`/`csv`、字典汇总、pyecharts、类/继承/抽象类、`sys.argv` | 读 CSV 或 JSON → 按地区汇总 → 出柱状图；命令行传参 | ✅ `python day49.py 文件` |
 | 2026-10~11 | day01-45 / practice01-18 / own01-03 | 练习 | Python 基础语法 | 跟课 + 刷题 | — |
-| 2026-12 | 本地文档 RAG 问答（`demo_rag.py`） | 项目 | LangChain、Chroma、sentence-transformers（bge-small-zh-v1.5）、DeepSeek API（langchain-openai）、python-dotenv、argparse | 多文档语义检索；假嵌入换成真嵌入；检索结果拼 prompt 交给 DeepSeek 生成答案（约束只根据资料回答）；每块带来源 metadata，答案可溯源；支持流式输出（`llm.stream` 逐块打印）和命令行传问题、top-k；加了 10 题关键词评测（7 道资料内 + 3 道超纲，2026-12-11 实测 10/10）；每次运行自动重建向量库 | ✅ `python demo_rag.py "问题" -k 2` |
+| 2026-12 | 本地文档 RAG 问答（`demo_rag.py`） | 项目 | LangChain、Chroma、sentence-transformers（bge-small-zh-v1.5）、DeepSeek API（langchain-openai）、python-dotenv、argparse | 多文档语义检索；假嵌入换成真嵌入；检索结果拼 prompt 交给 DeepSeek 生成答案（约束只根据资料回答）；每块带来源 metadata，答案可溯源；支持流式输出（`llm.stream` 逐块打印）和命令行传问题、top-k、`--docs` 指定文档目录；加了 10 题关键词评测（7 道资料内 + 3 道超纲，2026-12-11 首测 10/10，2026-12-13 扩到 8 个文档 9 块后复测 10/10）；每次运行自动重建向量库 | ✅ `python demo_rag.py "问题" -k 2` |
 
 ---
 
@@ -76,4 +76,4 @@
 - 难点：
   - 检索结果和问题无关。原因是用的是假嵌入，生成的向量和文字没有关系，所以检索出来的是和问题无关的片段。换成 bge-small-zh 真模型，意思相近的文本会被放到相近的坐标上，检索的时候根据距离就能匹配到相关文本。验证：问"食堂"能命中 campus.txt，问"埃菲尔铁塔"说"资料中没有提到"。
   - 问"埃菲尔铁塔在哪个国家"，资料里没有相关内容，模型却回答"法国"。原因是如果资料库里没有相关知识，大模型会根据自己已有的知识回答问题。用 prompt 约束，加上"只根据资料、没有就说没提到"。验证：超纲题全部拒答。
-- 结果：8 个文档（9 块）；10 题评测（7 题资料内 + 3 题超纲）答对 10/10，超纲题全部拒答；支持命令行传参、流式输出和来源标注；有 README 和 requirements，可以复现。
+- 结果：8 个文档（9 块）；10 题评测（7 题资料内 + 3 题超纲）答对 10/10，超纲题全部拒答；支持命令行传参（含 `--docs` 换文档目录）、流式输出和来源标注；有 README 和 requirements，可以复现。
