@@ -1,4 +1,5 @@
 rag_env/
+clean_env/
 __pycache__/
 *.pyc
 .env
