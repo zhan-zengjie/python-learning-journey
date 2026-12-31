@@ -84,6 +84,8 @@ python eval_rag.py
 
 **2026-12-13 结果（8 个文档、9 块）：答对 10 / 共 10 题**（3 道超纲题全部回答"资料中没有提到"）。
 
+**2026-12-31 干净环境实测**：新建空 venv（`clean_env/`）→ `pip install -r requirements.txt` → `demo_rag.py` 与 `eval_rag.py` 均正常，评测仍 10/10。（会打印两条 `DeprecationWarning`：`langchain-community` 将停止维护、`HuggingFaceEmbeddings` 已弃用，不影响运行。）
+
 局限要如实说：
 
 - 题库小（10 题、8 个文档），关键词匹配只能粗测，分数高只说明基础流程正确，不代表真实场景表现
